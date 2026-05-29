@@ -1,0 +1,10 @@
+embed
+<drac2>
+title = "Strike test OK"
+ch = character()
+desc = "Character: " + ch.name
+</drac2>
+-title "{{title}}"
+-desc "{{desc}}"
+-color
+-thumb

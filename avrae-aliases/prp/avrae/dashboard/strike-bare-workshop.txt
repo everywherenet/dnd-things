@@ -1,0 +1,9 @@
+embed
+<drac2>
+title = "Bare OK"
+desc = "No character call."
+</drac2>
+-title "{{title}}"
+-desc "{{desc}}"
+-color
+-thumb

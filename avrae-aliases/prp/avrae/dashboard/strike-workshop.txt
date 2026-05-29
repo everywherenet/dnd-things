@@ -1,0 +1,298 @@
+embed
+<drac2>
+# Paste ALL of this file into dashboard alias "strike" (type: Embed).
+# Footer pattern (orc-relentless style): set title/desc in drac2, then the footer lines below.
+# Do not use return here; the footer lines below read the title and desc variables set in this block.
+# IMPORTANT: never write Avrae tokens (double-brace expressions or the closing drac2 tag) in these
+# comments - the templating engine evaluates them before this code runs and throws "title is not defined".
+
+WEAPONS = {
+    "psych": {
+        "label": "Last Breath",
+        "hand": "main",
+        "bonus": 14,
+        "die": "1d6",
+        "mod": 9,
+        "extra": "2d6",
+        "dtype": "psychic"
+    },
+    "fire": {
+        "label": "Inferno's Wake",
+        "hand": "off",
+        "bonus": 12,
+        "die": "1d8",
+        "mod": 7,
+        "extra": "2d6",
+        "dtype": "fire"
+    }
+}
+SNEAK_DICE = 0
+CRIT_ON = 20
+USE_SHEET_DEX = False
+
+def immolate_dice(level):
+    if level < 5:
+        return "0", "1d8"
+    if level < 11:
+        return "1d8", "2d8"
+    if level < 17:
+        return "2d8", "3d8"
+    return "3d8", "4d8"
+
+def esc_embed(s):
+    return str(s).replace('"', "'")
+
+def fmt_dmg(dmg):
+    s = esc_embed(dmg)
+    if len(s) > 140:
+        return "**" + str(dmg.total) + "** (roll breakdown omitted)"
+    return "**" + str(dmg.total) + "** - " + s
+
+def sneak_count(ch):
+    if SNEAK_DICE:
+        return SNEAK_DICE
+    rl = ch.levels.get("Rogue", 0) or ch.levels.get("rogue", 0)
+    return max(0, int((rl + 1) / 2))
+
+def tohit_roll(ch, bonus, adv_n, dis_n):
+    if USE_SHEET_DEX:
+        bonus = ch.dexterity.mod + ch.prof_bonus + bonus
+    if adv_n and dis_n:
+        adv_n = 0
+        dis_n = 0
+    if adv_n == 1:
+        return vroll("2d20kh1+" + str(bonus))
+    if dis_n == -1:
+        return vroll("2d20kl1+" + str(bonus))
+    return vroll("1d20+" + str(bonus))
+
+def nat_from_tohit(tohit):
+    if tohit == None:
+        return 1
+    s = tohit.full
+    start = s.find("(")
+    if start < 0:
+        return 1
+    end = s.find(")", start)
+    chunk = s[start+1:end]
+    nums = []
+    num = ""
+    for c in chunk:
+        if c.isdigit():
+            num = num + c
+        else:
+            if num:
+                nums.append(int(num))
+                num = ""
+    if num:
+        nums.append(int(num))
+    if nums:
+        return max(nums)
+    return 1
+
+def multiply_dice(dice_str, mult):
+    if mult <= 1:
+        return dice_str
+    s = str(dice_str).strip().lower()
+    d = s.find("d")
+    if d < 1:
+        return dice_str
+    n = int(s[:d])
+    return str(n * mult) + s[d:]
+
+def roll_damage(w, crit, sneak_dice, imm_hit_die):
+    m = 2 if crit else 1
+    extra = multiply_dice(w["extra"], m) + "[" + w["dtype"] + "]"
+    parts = [multiply_dice(w["die"], m), str(w["mod"]), extra]
+    if sneak_dice:
+        parts.append(str(sneak_dice * m) + "d6")
+    if imm_hit_die and imm_hit_die != "0":
+        parts.append(multiply_dice(imm_hit_die, m) + "[fire]")
+    return vroll("+".join(parts))
+
+def one_attack(ch, w, ac_val, adv_n, dis_n, crit_on, sneak_dice, imm_hit, imm_apply):
+    tohit = tohit_roll(ch, w["bonus"], adv_n, dis_n)
+    nat = nat_from_tohit(tohit)
+    nat20 = nat >= 20
+    hit = True
+    if ac_val != None:
+        hit = nat20 or tohit.total >= ac_val
+    crit = hit and nat >= crit_on
+    dmg = None
+    if hit and tohit != None:
+        ih = imm_hit if imm_apply else "0"
+        dmg = roll_damage(w, crit, sneak_dice, ih)
+    return {"w": w, "tohit": tohit, "nat": nat, "crit": crit and hit, "hit": hit, "dmg": dmg}
+
+a = argparse(&ARGS&)
+ch = character()
+T = ""
+D = ""
+F = ""
+lvl = ch.levels.total_level if ch.levels else 1
+imm_hit_die, imm_move_die = immolate_dice(lvl)
+sneak_total = sneak_count(ch)
+
+mode = "both"
+sneak = 0
+sneak_off = 0
+imm = 0
+for raw in &ARGS&:
+    k = str(raw).lower()
+    if k in ("both", "2", "twf", "dual"):
+        mode = "both"
+    elif k in ("main", "psych", "psychic", "p", "1"):
+        mode = "main"
+    elif k in ("off", "fire", "flame", "f", "2"):
+        mode = "off"
+    elif k in ("sa", "sneak"):
+        sneak = 1
+    elif k == "sa2":
+        sneak_off = 1
+    elif k in ("imm", "immolate"):
+        imm = 1
+adv_n = a.adv()
+dis_n = 0
+if adv_n == -1:
+    dis_n = -1
+    adv_n = 0
+
+c = combat()
+tname = a.last("t")
+target = c.get_combatant(tname) if c and tname else None
+ac_val = None
+ac_raw = a.last("ac")
+if ac_raw != None and str(ac_raw) != "":
+    ac_val = int(ac_raw)
+elif target:
+    ac_val = target.ac
+
+attacks = []
+if mode == "both":
+    attacks.append(("main", WEAPONS["psych"], imm))
+    attacks.append(("off", WEAPONS["fire"], 0))
+elif mode == "main":
+    attacks.append(("main", WEAPONS["psych"], imm))
+else:
+    attacks.append(("off", WEAPONS["fire"], 0))
+
+sneak_left = sneak_total if (sneak or sneak_off) else 0
+sneak_used = 0
+sneak_on_hand = None
+lines = []
+any_hit = 0
+any_crit = 0
+total_damage = 0
+damage_parts = []
+
+for atk in attacks:
+    hand_key = atk[0]
+    w = atk[1]
+    wants_imm = atk[2]
+    r = one_attack(ch, w, ac_val, adv_n, dis_n, CRIT_ON, 0, imm_hit_die, wants_imm)
+
+    if sneak_left > 0 and r["hit"]:
+        give_sa = 0
+        if sneak_off and hand_key == "off":
+            give_sa = 1
+        elif sneak and not sneak_off:
+            give_sa = 1
+        if give_sa:
+            ih = imm_hit_die if wants_imm else "0"
+            r["dmg"] = roll_damage(w, r["crit"], sneak_left, ih)
+            sneak_on_hand = hand_key
+            sneak_used = sneak_total
+            sneak_left = 0
+
+    if r["hit"] and not any_hit:
+        any_hit = 1
+    if r["crit"] and not any_crit:
+        any_crit = 1
+
+    if r["crit"]:
+        hit_txt = "CRIT"
+    elif r["hit"]:
+        hit_txt = "Hit"
+    else:
+        hit_txt = "Miss"
+    if sneak_used and sneak_on_hand == hand_key:
+        hit_txt = hit_txt + " + Sneak Attack"
+    line = "**" + w["label"] + "** (" + hand_key + " hand): " + esc_embed(r["tohit"]) + " - " + hit_txt
+    if wants_imm and r["hit"] and imm_hit_die != "0":
+        line = line + " - Immolate on hit"
+    if r["dmg"]:
+        line = line + "\nDamage: " + fmt_dmg(r["dmg"])
+        total_damage = total_damage + r["dmg"].total
+        damage_parts.append(w["label"] + " " + str(r["dmg"].total))
+    lines.append(line)
+
+T = ch.name + " - "
+if mode == "both":
+    T = T + "Two-Weapon Attack"
+elif mode == "main":
+    T = T + WEAPONS["psych"]["label"]
+else:
+    T = T + WEAPONS["fire"]["label"]
+if any_crit:
+    T = T + " (critical!)"
+
+D = "\n\n".join(lines)
+if total_damage:
+    breakdown = ""
+    if len(damage_parts) > 1:
+        breakdown = " (" + " + ".join(damage_parts) + ")"
+    D = D + "\n\n**Total damage (hits):** **" + str(total_damage) + "**" + breakdown
+    if imm:
+        D = D + "\n*Immolate movement fire is not in this total - use !imove if they move.*"
+D = D + "\n\n*Finesse: Dex to-hit. Off-hand uses a bonus action (Two-Weapon Fighting).*"
+
+if target:
+    D = "**Target:** " + target.name + " (AC " + str(ac_val) + ")\n\n" + D
+elif ac_val != None:
+    if tname:
+        tlabel = esc_embed(tname)
+    else:
+        tlabel = "AC " + str(ac_val)
+    D = "**Target:** " + tlabel + " (AC " + str(ac_val) + ")\n\n" + D
+
+if (sneak or sneak_off) and sneak_total:
+    if sneak_used:
+        if sneak_on_hand:
+            hand_note = sneak_on_hand + " hand"
+        else:
+            hand_note = "one hit"
+        F = F + ' -f "Sneak Attack|+' + str(sneak_used) + 'd6 on ' + hand_note + ' (first hit with sa, finesse, once/turn)."'
+    else:
+        F = F + ' -f "Sneak Attack|No qualifying hit - no sneak damage."'
+
+F = F + ' -f "Swashbuckler|You can Sneak Attack in melee without advantage if no creature other than your target is within 5 ft of you and you do not have disadvantage.*"'
+
+if imm and any_hit:
+    pending = vroll(imm_move_die + "[fire]")
+    if target:
+        tn = esc_embed(target.name)
+    elif tname:
+        tn = esc_embed(tname)
+    else:
+        tn = "target"
+    if imm_hit_die != "0":
+        hit_note = "On-hit fire (" + imm_hit_die + ") is in main-hand damage above. "
+    else:
+        hit_note = "No on-hit fire at your level yet. "
+    F = F + ' -f "Immolate (optional)|' + hit_note + "Until your next turn, if **" + tn + "** willingly moves 5+ ft, they take **" + esc_embed(pending) + "** fire (use !imove -t " + tn + ')."'
+elif imm and not any_hit:
+    F = F + ' -f "Immolate|Not applied (no main-hand hit)."'
+
+if any_crit:
+    F = F + ' -f "Critical|Damage dice doubled; flat modifiers not doubled."'
+
+title = esc_embed(T)
+desc = esc_embed(D)
+if len(desc) > 4000:
+    desc = desc[:3990] + "\n...(truncated)"
+embed_fields = F
+</drac2>
+-title "{{title}}"
+-desc "{{desc}}"
+{{embed_fields}}
+

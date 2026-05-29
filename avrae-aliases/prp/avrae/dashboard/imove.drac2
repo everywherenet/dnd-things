@@ -1,0 +1,23 @@
+a = argparse(&ARGS&)
+ch = character()
+lvl = ch.levels.total_level if ch.levels else 1
+
+def imm_move(level):
+    if level < 5:
+        return "1d8"
+    if level < 11:
+        return "2d8"
+    if level < 17:
+        return "3d8"
+    return "4d8"
+
+tname = a.last("t")
+c = combat()
+target = c.get_combatant(tname) if c and tname else None
+dmg = vroll(imm_move(lvl) + "[fire]")
+name = target.name if target else (tname or "the target")
+return (
+    f'-title "{ch.name} - Immolate (movement)" '
+    f'-desc "**{name}** willingly moved while wreathed in flames.\n\n'
+    f'**Fire damage:** {dmg.total} - {dmg}"'
+)

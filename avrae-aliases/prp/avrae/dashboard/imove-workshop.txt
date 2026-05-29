@@ -1,0 +1,31 @@
+embed
+<drac2>
+a = argparse(&ARGS&)
+ch = character()
+lvl = ch.levels.total_level if ch.levels else 1
+
+def imm_move(level):
+    if level < 5:
+        return "1d8"
+    if level < 11:
+        return "2d8"
+    if level < 17:
+        return "3d8"
+    return "4d8"
+
+def esc_embed(s):
+    return str(s).replace('"', "'")
+
+tname = a.last("t")
+c = combat()
+target = c.get_combatant(tname) if c and tname else None
+dmg = vroll(imm_move(lvl) + "[fire]")
+name = esc_embed(target.name if target else (tname or "the target"))
+title = esc_embed(f"{ch.name} - Immolate (movement)")
+desc = esc_embed(
+    f"**{name}** willingly moved while wreathed in flames.\n\n"
+    f"**Fire damage:** {dmg.total} - {esc_embed(dmg)}"
+)
+</drac2>
+-title "{{title}}"
+-desc "{{desc}}"

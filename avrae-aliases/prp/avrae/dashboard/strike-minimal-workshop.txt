@@ -1,0 +1,10 @@
+embed
+<drac2>
+title = "Strike minimal OK"
+ch = character()
+desc = "If you see this, footer embed works."
+</drac2>
+-title "{{title}}"
+-desc "{{desc}}"
+-color
+-thumb
