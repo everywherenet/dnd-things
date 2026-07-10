@@ -29,6 +29,65 @@ WEAPONS = {
 SNEAK_DICE = 0
 CRIT_ON = 20
 USE_SHEET_DEX = False
+FIGHTER_EXTRA_ATTACKS = 1
+
+def attack_action_mains(use_ea):
+    if use_ea:
+        return 1 + FIGHTER_EXTRA_ATTACKS
+    return 1
+
+def surge_main_count():
+    return 1 + FIGHTER_EXTRA_ATTACKS
+
+def build_attacks(mode, use_ea, use_surge, use_imm, swap_hands):
+    attacks = []
+    psych = WEAPONS["psych"]
+    fire = WEAPONS["fire"]
+    if swap_hands:
+        main_w = fire
+        off_w = psych
+    else:
+        main_w = psych
+        off_w = fire
+    imm_left = use_imm
+
+    if mode == "off":
+        wants_imm = imm_left and off_w is psych
+        if wants_imm:
+            imm_left = 0
+        attacks.append(("off", off_w, wants_imm, "bonus"))
+        return attacks
+    if mode == "main":
+        for i in range(attack_action_mains(use_ea)):
+            wants_imm = imm_left and main_w is psych
+            if wants_imm:
+                imm_left = 0
+            attacks.append(("main", main_w, wants_imm, "attack " + str(i + 1)))
+        if use_surge:
+            for i in range(surge_main_count()):
+                attacks.append(("main", main_w, 0, "surge " + str(i + 1)))
+        return attacks
+    for i in range(attack_action_mains(use_ea)):
+        wants_imm = imm_left and main_w is psych
+        if wants_imm:
+            imm_left = 0
+        attacks.append(("main", main_w, wants_imm, "attack " + str(i + 1)))
+    wants_imm = imm_left and off_w is psych
+    if wants_imm:
+        imm_left = 0
+    attacks.append(("off", off_w, wants_imm, "bonus"))
+    if use_surge:
+        for i in range(surge_main_count()):
+            attacks.append(("main", main_w, 0, "surge " + str(i + 1)))
+    return attacks
+
+def format_cmd_echo():
+    parts = []
+    for raw in &ARGS&:
+        parts.append(str(raw))
+    if parts:
+        return "!strike " + " ".join(parts)
+    return "!strike"
 
 def immolate_dice(level):
     if level < 5:
@@ -133,158 +192,210 @@ lvl = ch.levels.total_level if ch.levels else 1
 imm_hit_die, imm_move_die = immolate_dice(lvl)
 sneak_total = sneak_count(ch)
 
-mode = "both"
-sneak = 0
-sneak_off = 0
-imm = 0
+show_help = 0
 for raw in &ARGS&:
-    k = str(raw).lower()
-    if k in ("both", "2", "twf", "dual"):
-        mode = "both"
-    elif k in ("main", "psych", "psychic", "p", "1"):
-        mode = "main"
-    elif k in ("off", "fire", "flame", "f", "2"):
-        mode = "off"
-    elif k in ("sa", "sneak"):
-        sneak = 1
-    elif k == "sa2":
-        sneak_off = 1
-    elif k in ("imm", "immolate"):
-        imm = 1
-adv_n = a.adv()
-dis_n = 0
-if adv_n == -1:
-    dis_n = -1
-    adv_n = 0
+    if str(raw).lower() in ("help", "-h", "?", "usage"):
+        show_help = 1
+        break
 
-c = combat()
-tname = a.last("t")
-target = c.get_combatant(tname) if c and tname else None
-ac_val = None
-ac_raw = a.last("ac")
-if ac_raw != None and str(ac_raw) != "":
-    ac_val = int(ac_raw)
-elif target:
-    ac_val = target.ac
-
-attacks = []
-if mode == "both":
-    attacks.append(("main", WEAPONS["psych"], imm))
-    attacks.append(("off", WEAPONS["fire"], 0))
-elif mode == "main":
-    attacks.append(("main", WEAPONS["psych"], imm))
+if show_help:
+    T = "Strike - Help"
+    D = (
+        "**Command:** `" + esc_embed(format_cmd_echo()) + "`\n\n"
+        "Dual-wield attack embed for a Swashbuckler rogue.\n\n"
+        "Rolls to-hit and damage for **Last Breath** (main, psychic) and "
+        "**Inferno's Wake** (off-hand, fire). Off-hand uses a bonus action (Two-Weapon Fighting).\n\n"
+        "**Weapon modes** (default: both)\n"
+        "- **both**, **2**, **twf**, **dual** - Last Breath then off-hand (unchanged without flags)\n"
+        "- **main**, **psych**, **psychic**, **p**, **1** - Last Breath only\n"
+        "- **off**, **fire**, **flame**, **f** - off-hand only (bonus action)\n\n"
+        "**Fighter (opt-in)**\n"
+        "- **ea**, **extra**, **full** - Extra Attack: +1 Last Breath swing on the Attack action\n"
+        "- **surge**, **as** - Action Surge: +2 Last Breath swings (full Attack action; no second off-hand)\n\n"
+        "**Combat options**\n"
+        "- **sa**, **sneak** - Sneak Attack on the first hit (attack order, then off, then surge)\n"
+        "- **sa2** - Sneak Attack on off-hand only, if it hits\n"
+        "- **imm**, **immolate** - Immolate on first **Last Breath** hit (movement fire via !imove)\n"
+        "- **mh** - hands switched (Inferno's Wake main, Last Breath off)\n"
+        "- **adv**, **dis** - advantage / disadvantage\n\n"
+        "**Target AC**\n"
+        "- **-t** name - combatant in initiative (uses their AC)\n"
+        "- **-ac** number - fixed AC (works outside combat; overrides -t AC if both given)"
+    )
+    F = (
+        ' -f "Examples|!strike -t Goblin1 adv · !strike ea sa -ac 15 · '
+        '!strike ea surge -t Goblin1 sa imm · !strike main ea · !strike off"'
+        ' -f "Related|!imove -t name - Immolate movement fire when the target willingly moves 5+ ft."'
+    )
 else:
-    attacks.append(("off", WEAPONS["fire"], 0))
+    mode = "both"
+    sneak = 0
+    sneak_off = 0
+    imm = 0
+    use_ea = 0
+    use_surge = 0
+    swap_hands = 0
+    for raw in &ARGS&:
+        k = str(raw).lower()
+        if k in ("both", "2", "twf", "dual"):
+            mode = "both"
+        elif k in ("main", "psych", "psychic", "p", "1"):
+            mode = "main"
+        elif k in ("off", "fire", "flame", "f", "2"):
+            mode = "off"
+        elif k in ("sa", "sneak"):
+            sneak = 1
+        elif k == "sa2":
+            sneak_off = 1
+        elif k in ("imm", "immolate"):
+            imm = 1
+        elif k in ("ea", "extra", "full"):
+            use_ea = 1
+        elif k in ("surge", "as", "actionsurge"):
+            use_surge = 1
+        elif k == "mh":
+            swap_hands = 1
+    adv_n = a.adv()
+    dis_n = 0
+    if adv_n == -1:
+        dis_n = -1
+        adv_n = 0
 
-sneak_left = sneak_total if (sneak or sneak_off) else 0
-sneak_used = 0
-sneak_on_hand = None
-lines = []
-any_hit = 0
-any_crit = 0
-total_damage = 0
-damage_parts = []
+    c = combat()
+    tname = a.last("t")
+    target = c.get_combatant(tname) if c and tname else None
+    ac_val = None
+    ac_raw = a.last("ac")
+    if ac_raw != None and str(ac_raw) != "":
+        ac_val = int(ac_raw)
+    elif target:
+        ac_val = target.ac
 
-for atk in attacks:
-    hand_key = atk[0]
-    w = atk[1]
-    wants_imm = atk[2]
-    r = one_attack(ch, w, ac_val, adv_n, dis_n, CRIT_ON, 0, imm_hit_die, wants_imm)
-
-    if sneak_left > 0 and r["hit"]:
-        give_sa = 0
-        if sneak_off and hand_key == "off":
-            give_sa = 1
-        elif sneak and not sneak_off:
-            give_sa = 1
-        if give_sa:
-            ih = imm_hit_die if wants_imm else "0"
-            r["dmg"] = roll_damage(w, r["crit"], sneak_left, ih)
-            sneak_on_hand = hand_key
-            sneak_used = sneak_total
-            sneak_left = 0
-
-    if r["hit"] and not any_hit:
-        any_hit = 1
-    if r["crit"] and not any_crit:
-        any_crit = 1
-
-    if r["crit"]:
-        hit_txt = "CRIT"
-    elif r["hit"]:
-        hit_txt = "Hit"
+    attacks = build_attacks(mode, use_ea, use_surge, imm, swap_hands)
+    if swap_hands:
+        main_w = WEAPONS["fire"]
+        off_w = WEAPONS["psych"]
     else:
-        hit_txt = "Miss"
-    if sneak_used and sneak_on_hand == hand_key:
-        hit_txt = hit_txt + " + Sneak Attack"
-    line = "**" + w["label"] + "** (" + hand_key + " hand): " + esc_embed(r["tohit"]) + " - " + hit_txt
-    if wants_imm and r["hit"] and imm_hit_die != "0":
-        line = line + " - Immolate on hit"
-    if r["dmg"]:
-        line = line + "\nDamage: " + fmt_dmg(r["dmg"])
-        total_damage = total_damage + r["dmg"].total
-        damage_parts.append(w["label"] + " " + str(r["dmg"].total))
-    lines.append(line)
+        main_w = WEAPONS["psych"]
+        off_w = WEAPONS["fire"]
 
-T = ch.name + " - "
-if mode == "both":
-    T = T + "Two-Weapon Attack"
-elif mode == "main":
-    T = T + WEAPONS["psych"]["label"]
-else:
-    T = T + WEAPONS["fire"]["label"]
-if any_crit:
-    T = T + " (critical!)"
+    sneak_left = sneak_total if (sneak or sneak_off) else 0
+    sneak_used = 0
+    sneak_on_label = None
+    lines = []
+    any_hit = 0
+    any_crit = 0
+    total_damage = 0
+    damage_parts = []
 
-D = "\n\n".join(lines)
-if total_damage:
-    breakdown = ""
-    if len(damage_parts) > 1:
-        breakdown = " (" + " + ".join(damage_parts) + ")"
-    D = D + "\n\n**Total damage (hits):** **" + str(total_damage) + "**" + breakdown
-    if imm:
-        D = D + "\n*Immolate movement fire is not in this total - use !imove if they move.*"
-D = D + "\n\n*Finesse: Dex to-hit. Off-hand uses a bonus action (Two-Weapon Fighting).*"
+    for atk in attacks:
+        hand_key = atk[0]
+        w = atk[1]
+        wants_imm = atk[2]
+        atk_label = atk[3]
+        r = one_attack(ch, w, ac_val, adv_n, dis_n, CRIT_ON, 0, imm_hit_die, wants_imm)
 
-if target:
-    D = "**Target:** " + target.name + " (AC " + str(ac_val) + ")\n\n" + D
-elif ac_val != None:
-    if tname:
-        tlabel = esc_embed(tname)
-    else:
-        tlabel = "AC " + str(ac_val)
-    D = "**Target:** " + tlabel + " (AC " + str(ac_val) + ")\n\n" + D
+        if sneak_left > 0 and r["hit"]:
+            give_sa = 0
+            if sneak_off and hand_key == "off":
+                give_sa = 1
+            elif sneak and not sneak_off:
+                give_sa = 1
+            if give_sa:
+                ih = imm_hit_die if wants_imm else "0"
+                r["dmg"] = roll_damage(w, r["crit"], sneak_left, ih)
+                sneak_on_label = atk_label
+                sneak_used = sneak_total
+                sneak_left = 0
 
-if (sneak or sneak_off) and sneak_total:
-    if sneak_used:
-        if sneak_on_hand:
-            hand_note = sneak_on_hand + " hand"
+        if r["hit"] and not any_hit:
+            any_hit = 1
+        if r["crit"] and not any_crit:
+            any_crit = 1
+
+        if r["crit"]:
+            hit_txt = "CRIT"
+        elif r["hit"]:
+            hit_txt = "Hit"
         else:
-            hand_note = "one hit"
-        F = F + ' -f "Sneak Attack|+' + str(sneak_used) + 'd6 on ' + hand_note + ' (first hit with sa, finesse, once/turn)."'
+            hit_txt = "Miss"
+        if sneak_used and sneak_on_label == atk_label:
+            hit_txt = hit_txt + " + Sneak Attack"
+        line = "**" + w["label"] + "** (" + atk_label + "): " + esc_embed(r["tohit"]) + " - " + hit_txt
+        if wants_imm and r["hit"] and imm_hit_die != "0":
+            line = line + " - Immolate on hit"
+        if r["dmg"]:
+            line = line + "\nDamage: " + fmt_dmg(r["dmg"])
+            total_damage = total_damage + r["dmg"].total
+            damage_parts.append(w["label"] + " " + str(r["dmg"].total))
+        lines.append(line)
+
+    T = ch.name + " - "
+    if mode == "both":
+        T = T + "Two-Weapon Attack"
+    elif mode == "main":
+        T = T + main_w["label"]
     else:
-        F = F + ' -f "Sneak Attack|No qualifying hit - no sneak damage."'
+        T = T + off_w["label"]
+    if use_ea:
+        T = T + " + Extra Attack"
+    if use_surge:
+        T = T + " + Action Surge"
+    if any_crit:
+        T = T + " (critical!)"
 
-F = F + ' -f "Swashbuckler|You can Sneak Attack in melee without advantage if no creature other than your target is within 5 ft of you and you do not have disadvantage.*"'
+    D = "\n\n".join(lines)
+    if total_damage:
+        breakdown = ""
+        if len(damage_parts) > 1:
+            breakdown = " (" + " + ".join(damage_parts) + ")"
+        D = D + "\n\n**Total damage (hits):** **" + str(total_damage) + "**" + breakdown
+        if imm:
+            D = D + "\n*Immolate movement fire is not in this total - use !imove if they move.*"
+    D = D + "\n\n*Finesse: Dex to-hit. Off-hand uses a bonus action (Two-Weapon Fighting).*"
 
-if imm and any_hit:
-    pending = vroll(imm_move_die + "[fire]")
+    cmd_prefix = "**Command:** `" + esc_embed(format_cmd_echo()) + "`\n\n"
     if target:
-        tn = esc_embed(target.name)
-    elif tname:
-        tn = esc_embed(tname)
+        D = cmd_prefix + "**Target:** " + target.name + " (AC " + str(ac_val) + ")\n\n" + D
+    elif ac_val != None:
+        if tname:
+            tlabel = esc_embed(tname)
+        else:
+            tlabel = "AC " + str(ac_val)
+        D = cmd_prefix + "**Target:** " + tlabel + " (AC " + str(ac_val) + ")\n\n" + D
     else:
-        tn = "target"
-    if imm_hit_die != "0":
-        hit_note = "On-hit fire (" + imm_hit_die + ") is in main-hand damage above. "
-    else:
-        hit_note = "No on-hit fire at your level yet. "
-    F = F + ' -f "Immolate (optional)|' + hit_note + "Until your next turn, if **" + tn + "** willingly moves 5+ ft, they take **" + esc_embed(pending) + "** fire (use !imove -t " + tn + ')."'
-elif imm and not any_hit:
-    F = F + ' -f "Immolate|Not applied (no main-hand hit)."'
+        D = cmd_prefix + D
 
-if any_crit:
-    F = F + ' -f "Critical|Damage dice doubled; flat modifiers not doubled."'
+    if (sneak or sneak_off) and sneak_total:
+        if sneak_used:
+            if sneak_on_label:
+                hand_note = sneak_on_label
+            else:
+                hand_note = "one hit"
+            F = F + ' -f "Sneak Attack|+' + str(sneak_used) + 'd6 on ' + hand_note + ' (first hit with sa, finesse, once/turn)."'
+        else:
+            F = F + ' -f "Sneak Attack|No qualifying hit - no sneak damage."'
+
+    F = F + ' -f "Swashbuckler|You can Sneak Attack in melee without advantage if no creature other than your target is within 5 ft of you and you do not have disadvantage.*"'
+
+    if imm and any_hit:
+        pending = vroll(imm_move_die + "[fire]")
+        if target:
+            tn = esc_embed(target.name)
+        elif tname:
+            tn = esc_embed(tname)
+        else:
+            tn = "target"
+        if imm_hit_die != "0":
+            hit_note = "On-hit fire (" + imm_hit_die + ") is in main-hand damage above. "
+        else:
+            hit_note = "No on-hit fire at your level yet. "
+        F = F + ' -f "Immolate (optional)|' + hit_note + "Until your next turn, if **" + tn + "** willingly moves 5+ ft, they take **" + esc_embed(pending) + "** fire (use !imove -t " + tn + ')."'
+    elif imm and not any_hit:
+        F = F + ' -f "Immolate|Not applied (no Last Breath hit)."'
+
+    if any_crit:
+        F = F + ' -f "Critical|Damage dice doubled; flat modifiers not doubled."'
 
 title = esc_embed(T)
 desc = esc_embed(D)

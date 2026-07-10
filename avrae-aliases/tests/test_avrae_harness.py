@@ -14,6 +14,56 @@ from prp.avrae.tools.harness import (
 DASHBOARD = Path(__file__).resolve().parents[1] / "prp" / "avrae" / "dashboard"
 
 
+def test_strike_workshop_help():
+    path = DASHBOARD / "strike-workshop.txt"
+    report = validate_file(path, ["help"])
+    assert report.ok, report.issues
+    assert report.result is not None
+    assert "Strike - Help" in report.result
+    assert "Weapon modes" in report.result
+
+
+def test_strike_workshop_ea():
+    path = DASHBOARD / "strike-workshop.txt"
+    report = validate_file(path, ["ea", "-ac", "15"])
+    assert report.ok, report.issues
+    assert report.result is not None
+    assert "!strike ea -ac 15" in report.result
+    assert "attack 1" in report.result
+    assert "attack 2" in report.result
+    assert "bonus" in report.result
+
+
+def test_strike_workshop_surge():
+    path = DASHBOARD / "strike-workshop.txt"
+    report = validate_file(path, ["surge", "-ac", "15"])
+    assert report.ok, report.issues
+    assert report.result is not None
+    assert "surge 1" in report.result
+    assert "surge 2" in report.result
+    assert "Action Surge" in report.result
+
+
+def test_strike_workshop_ea_surge():
+    path = DASHBOARD / "strike-workshop.txt"
+    report = validate_file(path, ["ea", "surge", "-ac", "15"])
+    assert report.ok, report.issues
+    assert report.result is not None
+    assert "attack 2" in report.result
+    assert "surge 2" in report.result
+    assert "Extra Attack" in report.result
+
+
+def test_strike_workshop_mh():
+    path = DASHBOARD / "strike-workshop.txt"
+    report = validate_file(path, ["mh", "-ac", "15"])
+    assert report.ok, report.issues
+    assert report.result is not None
+    assert "!strike mh -ac 15" in report.result
+    assert "Inferno's Wake" in report.result
+    assert "Last Breath" in report.result
+
+
 def test_strike_workshop_static_and_run():
     path = DASHBOARD / "strike-workshop.txt"
     report = validate_file(path, ["sa", "-ac", "18", "adv"])
