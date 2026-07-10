@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Avrae Script Forge | Ability Stacker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+Four:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Source+Serif+4:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(26, 28, 30, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #282A2E;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #121416;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #5c403d;
+            border-radius: 10px;
+        }
+        .active-border-accent {
+            border-left: 2px solid #ffb3ad;
+        }
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .dice-glow {
+            text-shadow: 0 0 10px rgba(255, 179, 173, 0.4);
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {error: "#ffb4ab", "on-tertiary-container": "#3e2400", "on-primary-container": "#002c46", "primary-fixed": "#cce5ff", "surface-container-lowest": "#0b0e12", outline: "#89929b", "surface-variant": "#323539", "on-surface": "#e0e2e8", "on-tertiary": "#472a00", "error-container": "#93000a", "on-error": "#690005", "surface-container-low": "#181c20", "surface-container": "#1c2024", "outline-variant": "#3f4850", tertiary: "#ffb961", "on-tertiary-fixed": "#2b1700", "secondary-fixed-dim": "#abcae8", "tertiary-fixed": "#ffddb9", "on-secondary-fixed": "#001d31", secondary: "#abcae8", "tertiary-container": "#c98114", "surface-dim": "#101418", "on-primary-fixed-variant": "#004b73", surface: "#101418", "on-error-container": "#ffdad6", "on-primary-fixed": "#001e31", "primary-fixed-dim": "#91ccff", "on-secondary": "#12334b", "inverse-on-surface": "#2d3135", "on-tertiary-fixed-variant": "#663e00", "secondary-container": "#2d4c65", "inverse-surface": "#e0e2e8", "surface-container-high": "#272a2e", "on-surface-variant": "#bfc7d2", "surface-container-highest": "#323539", "on-background": "#e0e2e8", "inverse-primary": "#006496", "surface-bright": "#36393e", "on-secondary-fixed-variant": "#2b4a62", "on-secondary-container": "#9dbcd9", "on-primary": "#003351", "primary-container": "#3598d9", "secondary-fixed": "#cce5ff", "tertiary-fixed-dim": "#ffb961", primary: "#91ccff", "surface-tint": "#91ccff", background: "#101418"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {md: "16px", "margin-mobile": "16px", xl: "48px", base: "4px", gutter: "16px", xs: "4px", sm: "8px", lg: "24px", "margin-desktop": "32px"}, fontFamily: {"body-lg": ["Inter"], "body-md": ["Inter"], "headline-lg": ["Source Serif 4"], "display-lg": ["Source Serif 4"], "label-md": ["JetBrains Mono"], "headline-md": ["Source Serif 4"], "label-sm": ["JetBrains Mono"], headline: ["Source Serif Four"], display: ["Source Serif Four"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {"body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "headline-lg": ["32px", {lineHeight: "40px", fontWeight: "600"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.08em", fontWeight: "500"}]}}}};</script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary flex justify-between items-center w-full px-md h-16 sticky top-0 z-50 border-b border-outline-variant dark:border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined cursor-pointer active:scale-95 text-primary">menu</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary">Avrae Script Forge</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined cursor-pointer active:scale-95 hover:bg-surface-container-high transition-colors p-2 rounded-full">sync</span>
+<span class="material-symbols-outlined cursor-pointer active:scale-95 hover:bg-surface-container-high transition-colors p-2 rounded-full">account_circle</span>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen py-lg bg-surface-container-low dark:bg-surface-container-low w-72 border-r border-outline-variant shrink-0">
+<div class="px-md mb-xl">
+<div class="flex items-center gap-md p-md bg-surface-container-high rounded-lg mb-sm">
+<img alt="Character Portrait" class="w-12 h-12 rounded-full border border-primary" data-alt="A detailed digital painting of a high-fantasy Paladin character portrait with glowing silver armor and a crimson cape. The lighting is cinematic with deep shadows and warm torchlight highlights. The style is a mix of oil painting and modern concept art, featuring a focused, authoritative expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVoGJIlSfxG9yib20H-zx40ZpKGdL96VDNrPj--i7fuq-yPJDrznuqsTr33gcu_Z1fACjZtbC7aoDNxwWQpmUPX87ZQRs9VclvGl4y592FX3CXvMKS6248bvjX0GslPuvyqx1UeGRUOjtjsB1W8_sn7EqjKR3_M4ZE4J-K8qABjHeajbmbpAgWzCp2URXLZ5JVhXUSKZd1P875cfzstqWpN0TZv3GEQdTBFasGXi2xgSXaxiP0-2xITDV6m9xoJNFCbQb74XZmr-Q"/>
+<div>
+<p class="font-headline-md text-headline-md text-primary leading-tight">Vaelin Thorne</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Level 10 Paladin</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-base">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-md py-3 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">download</span>
+<span class="font-label-md text-label-md">Import</span>
+</a>
+<a class="flex items-center gap-md border-l-2 border-primary bg-surface-container-high text-primary font-bold px-md py-3 transition-all" href="#">
+<span class="material-symbols-outlined">swords</span>
+<span class="font-label-md text-label-md">Attack Builder</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-md py-3 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md text-label-md">Feats &amp; Logic</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-md py-3 hover:bg-surface-container transition-all" href="#">
+<span class="material-symbols-outlined">content_paste_go</span>
+<span class="font-label-md text-label-md">Export</span>
+</a>
+</nav>
+<div class="px-md mt-auto pt-lg space-y-sm">
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-3 rounded active:scale-95 transition-transform">
+                    Generate Script
+                </button>
+<div class="border-t border-outline-variant pt-md">
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-md py-2 text-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:text-on-surface px-md py-2 text-sm" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 grid grid-cols-12 gap-gutter p-gutter overflow-hidden bg-background">
+<!-- Left Panel: Base Attacks -->
+<section class="col-span-3 flex flex-col gap-md overflow-hidden">
+<div class="flex items-center justify-between">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Base Attacks</h2>
+<span class="material-symbols-outlined text-on-surface-variant text-sm cursor-pointer">add_circle</span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-sm">
+<!-- Longsword Card -->
+<div class="bg-surface-container-low border border-outline-variant p-md active-border-accent hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-base">
+<span class="font-label-md text-label-md text-primary">Longsword</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1d8+5</span>
+</div>
+<p class="text-[11px] font-label-sm text-on-surface-variant opacity-60">Melee Weapon Attack</p>
+<div class="flex gap-xs mt-sm">
+<span class="bg-surface-container-highest px-2 py-0.5 text-[10px] font-label-sm border border-outline-variant">STR</span>
+<span class="bg-surface-container-highest px-2 py-0.5 text-[10px] font-label-sm border border-outline-variant">Slashing</span>
+</div>
+</div>
+<!-- Longbow Card -->
+<div class="bg-surface-container-low border border-outline-variant p-md hover:bg-surface-container transition-colors cursor-pointer opacity-70 hover:opacity-100">
+<div class="flex justify-between items-start mb-base">
+<span class="font-label-md text-label-md text-secondary">Longbow</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1d8+5</span>
+</div>
+<p class="text-[11px] font-label-sm text-on-surface-variant opacity-60">Ranged Weapon Attack</p>
+<div class="flex gap-xs mt-sm">
+<span class="bg-surface-container-highest px-2 py-0.5 text-[10px] font-label-sm border border-outline-variant">DEX</span>
+<span class="bg-surface-container-highest px-2 py-0.5 text-[10px] font-label-sm border border-outline-variant">Piercing</span>
+</div>
+</div>
+<!-- War Hammer Card -->
+<div class="bg-surface-container-low border border-outline-variant p-md hover:bg-surface-container transition-colors cursor-pointer opacity-70 hover:opacity-100">
+<div class="flex justify-between items-start mb-base">
+<span class="font-label-md text-label-md text-secondary">War Hammer</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1d8+5</span>
+</div>
+<p class="text-[11px] font-label-sm text-on-surface-variant opacity-60">Melee Weapon Attack</p>
+<div class="flex gap-xs mt-sm">
+<span class="bg-surface-container-highest px-2 py-0.5 text-[10px] font-label-sm border border-outline-variant">STR</span>
+<span class="bg-surface-container-highest px-2 py-0.5 text-[10px] font-label-sm border border-outline-variant">Bludgeoning</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Center Panel: The Stacker -->
+<section class="col-span-5 flex flex-col gap-md overflow-hidden bg-surface-container rounded-lg border border-outline-variant">
+<div class="p-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Ability Stacker</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Combine traits for Longsword</p>
+</div>
+<div class="flex items-center gap-xs">
+<button class="bg-surface-container-high p-2 rounded hover:bg-on-surface-variant transition-colors"><span class="material-symbols-outlined text-sm">history</span></button>
+<button class="bg-primary-container text-on-primary-container px-3 py-1 text-label-sm font-label-md rounded">Active</button>
+</div>
+</div>
+<!-- Drop Zone / Stack Container -->
+<div class="flex-1 p-md flex flex-col gap-md overflow-y-auto custom-scrollbar">
+<!-- Base Node -->
+<div class="relative flex flex-col items-center">
+<div class="w-full bg-surface-container-high border-2 border-dashed border-outline-variant p-4 rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center rounded-lg shadow-lg">
+<span class="material-symbols-outlined text-on-primary-container">swords</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-primary">Longsword (Base)</p>
+<p class="font-label-sm text-label-sm opacity-60">1d8 Slashing + 5</p>
+</div>
+</div>
+<div class="h-8 w-0.5 bg-outline-variant"></div>
+</div>
+<!-- Stacked Ability: Divine Smite -->
+<div class="relative flex flex-col items-center">
+<div class="w-full bg-surface-container-low border border-primary p-4 rounded-xl flex items-center gap-md shadow-lg group relative">
+<div class="absolute -top-3 -right-3">
+<span class="bg-primary text-on-primary text-[10px] font-bold px-2 py-1 rounded-full uppercase">Active</span>
+</div>
+<div class="w-10 h-10 bg-tertiary-container flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface">Divine Smite</p>
+<div class="flex items-center gap-md mt-1">
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Level:</span>
+<select class="bg-surface border-none p-0 px-2 text-[12px] font-label-sm text-primary">
+<option>2nd Slot</option>
+<option>1st Slot</option>
+<option>3rd Slot</option>
+</select>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary">+3d8 Radiant</span>
+</div>
+</div>
+<button class="material-symbols-outlined text-error opacity-0 group-hover:opacity-100 transition-opacity">cancel</button>
+</div>
+<div class="h-8 w-0.5 bg-outline-variant"></div>
+</div>
+<!-- Stacked Ability: Great Weapon Master -->
+<div class="relative flex flex-col items-center">
+<div class="w-full bg-surface-container-low border border-outline-variant p-4 rounded-xl flex items-center gap-md hover:border-primary transition-colors cursor-move">
+<div class="w-10 h-10 bg-secondary-container flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-secondary-container">fitness_center</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface">Great Weapon Master</p>
+<p class="font-label-sm text-label-sm text-error">-5 Attack / +10 Damage</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">drag_indicator</span>
+</div>
+</div>
+<!-- Add New Ability Placeholder -->
+<div class="mt-4">
+<div class="w-full border-2 border-dashed border-outline-variant rounded-xl p-6 flex flex-col items-center justify-center gap-sm text-on-surface-variant hover:border-primary-container hover:text-primary transition-all cursor-pointer bg-surface-container-lowest/50">
+<span class="material-symbols-outlined text-3xl">add_circle</span>
+<p class="font-label-md text-label-md">Add Modifier or Feat</p>
+<div class="flex gap-xs mt-2">
+<span class="text-[10px] border border-outline-variant px-2 py-1 rounded">Sneak Attack</span>
+<span class="text-[10px] border border-outline-variant px-2 py-1 rounded">Hex</span>
+<span class="text-[10px] border border-outline-variant px-2 py-1 rounded">Branding Smite</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Script Preview -->
+<section class="col-span-4 flex flex-col gap-md overflow-hidden">
+<div class="flex items-center justify-between">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Logic Preview</h2>
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-[10px] text-primary">REAL-TIME</span>
+</div>
+</div>
+<!-- Math Stats -->
+<div class="grid grid-cols-2 gap-sm">
+<div class="bg-surface-container-high border border-outline-variant p-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-base">TO HIT</p>
+<p class="font-label-md text-headline-md text-primary font-mono">+4 <span class="text-sm opacity-60">(9-5)</span></p>
+</div>
+<div class="bg-surface-container-high border border-outline-variant p-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-base">TOTAL DAMAGE</p>
+<p class="font-label-md text-headline-md text-primary font-mono">1d8+3d8+15</p>
+</div>
+</div>
+<!-- Code Terminal -->
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded p-md font-label-md text-label-sm overflow-hidden flex flex-col">
+<div class="flex items-center gap-xs mb-md border-b border-outline-variant pb-base">
+<div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+<span class="ml-2 text-on-surface-variant opacity-40 font-mono text-[10px]">avrae_snippet_v2.json</span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar font-mono text-tertiary/80 leading-relaxed">
+<p><span class="text-secondary">!alias</span> atk <span class="text-on-surface">&lt;drac2&gt;</span></p>
+<p class="pl-4">a = <span class="text-primary-container">"Longsword"</span></p>
+<p class="pl-4">d = <span class="text-primary-container">"1d8 + 5"</span></p>
+<p class="pl-4">b = <span class="text-primary-container">"3d8[radiant]"</span> <span class="text-on-surface-variant italic"># Smite L2</span></p>
+<p class="pl-4">m = <span class="text-primary-container">"10"</span> <span class="text-on-surface-variant italic"># GWM</span></p>
+<p class="pl-4">crit = character.is_critical</p>
+<p class="pl-4 text-on-surface-variant">// Calculate final output</p>
+<p class="pl-4">return <span class="text-secondary">f"-title '{a}' -d '{d}+{b}+{m}' -hit -5"</span></p>
+<p><span class="text-on-surface">&lt;/drac2&gt;</span></p>
+</div>
+<button class="mt-md w-full bg-surface-container-highest text-on-surface hover:text-primary transition-colors py-2 flex items-center justify-center gap-sm border border-outline-variant active:scale-95">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+<span>Copy Script</span>
+</button>
+</div>
+<!-- Dice Tray (Fixed at bottom of right col) -->
+<div class="bg-surface-container-low border border-outline-variant p-md flex justify-between items-center rounded-lg">
+<span class="material-symbols-outlined dice-glow text-primary cursor-pointer hover:scale-110 transition-transform">casino</span>
+<div class="flex gap-md opacity-40">
+<span class="font-label-sm hover:opacity-100 cursor-pointer">d4</span>
+<span class="font-label-sm hover:opacity-100 cursor-pointer">d6</span>
+<span class="font-label-sm hover:opacity-100 cursor-pointer">d8</span>
+<span class="font-label-sm hover:opacity-100 cursor-pointer">d10</span>
+<span class="font-label-sm hover:opacity-100 cursor-pointer font-bold text-primary opacity-100">d20</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Mobile Navigation Shell (Bottom Bar) -->
+<nav class="md:hidden flex justify-around items-center bg-surface h-16 border-t border-outline-variant sticky bottom-0 z-50 px-md">
+<div class="flex flex-col items-center text-primary font-bold">
+<span class="material-symbols-outlined">swords</span>
+<span class="text-[10px] font-label-sm">Builder</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-[10px] font-label-sm">Feats</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">content_paste_go</span>
+<span class="text-[10px] font-label-sm">Export</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] font-label-sm">Hero</span>
+</div>
+</nav>
+<!-- FAB for quick script generation on small screens -->
+<button class="md:hidden fixed bottom-20 right-4 w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined">bolt</span>
+</button>
+<script>
+        // Micro-interaction: Subtle hover glow for the active stack items
+        document.querySelectorAll('.bg-surface-container-low.border').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.boxShadow = '0 0 15px rgba(255, 179, 173, 0.1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.boxShadow = 'none';
+            });
+        });
+
+        // Toggle "Active" state on stackable abilities
+        function toggleAbility(element) {
+            const badge = element.querySelector('.uppercase');
+            if (badge) {
+                if (badge.textContent === 'ACTIVE') {
+                    badge.textContent = 'INACTIVE';
+                    badge.classList.remove('bg-primary', 'text-on-primary');
+                    badge.classList.add('bg-surface-variant', 'text-on-surface-variant');
+                    element.classList.add('opacity-50');
+                } else {
+                    badge.textContent = 'ACTIVE';
+                    badge.classList.add('bg-primary', 'text-on-primary');
+                    badge.classList.remove('bg-surface-variant', 'text-on-surface-variant');
+                    element.classList.remove('opacity-50');
+                }
+            }
+        }
+    </script>
+</body></html>

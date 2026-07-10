@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+Four:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Source+Serif+4:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121416;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333537;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5c403d;
+    }
+    .feat-card-glow:hover {
+      box-shadow: inset 2px 0 0 0 #ffb3ad;
+    }
+    .custom-toggle:checked + .toggle-dot {
+      transform: translateX(100%);
+      background-color: #ffb3ad;
+    }
+  </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {error: "#ffb4ab", "on-tertiary-container": "#3e2400", "on-primary-container": "#002c46", "primary-fixed": "#cce5ff", "surface-container-lowest": "#0b0e12", outline: "#89929b", "surface-variant": "#323539", "on-surface": "#e0e2e8", "on-tertiary": "#472a00", "error-container": "#93000a", "on-error": "#690005", "surface-container-low": "#181c20", "surface-container": "#1c2024", "outline-variant": "#3f4850", tertiary: "#ffb961", "on-tertiary-fixed": "#2b1700", "secondary-fixed-dim": "#abcae8", "tertiary-fixed": "#ffddb9", "on-secondary-fixed": "#001d31", secondary: "#abcae8", "tertiary-container": "#c98114", "surface-dim": "#101418", "on-primary-fixed-variant": "#004b73", surface: "#101418", "on-error-container": "#ffdad6", "on-primary-fixed": "#001e31", "primary-fixed-dim": "#91ccff", "on-secondary": "#12334b", "inverse-on-surface": "#2d3135", "on-tertiary-fixed-variant": "#663e00", "secondary-container": "#2d4c65", "inverse-surface": "#e0e2e8", "surface-container-high": "#272a2e", "on-surface-variant": "#bfc7d2", "surface-container-highest": "#323539", "on-background": "#e0e2e8", "inverse-primary": "#006496", "surface-bright": "#36393e", "on-secondary-fixed-variant": "#2b4a62", "on-secondary-container": "#9dbcd9", "on-primary": "#003351", "primary-container": "#3598d9", "secondary-fixed": "#cce5ff", "tertiary-fixed-dim": "#ffb961", primary: "#91ccff", "surface-tint": "#91ccff", background: "#101418"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {md: "16px", "margin-mobile": "16px", xl: "48px", base: "4px", gutter: "16px", xs: "4px", sm: "8px", lg: "24px", "margin-desktop": "32px"}, fontFamily: {"body-lg": ["Inter"], "body-md": ["Inter"], "headline-lg": ["Source Serif 4"], "display-lg": ["Source Serif 4"], "label-md": ["JetBrains Mono"], "headline-lg-mobile": ["Source Serif 4"], "headline-md": ["Source Serif 4"], "label-sm": ["JetBrains Mono"], headline: ["Source Serif Four"], display: ["Source Serif Four"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {"body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "headline-lg": ["32px", {lineHeight: "40px", fontWeight: "600"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", fontWeight: "600"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.08em", fontWeight: "500"}]}}}};</script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30">
+<!-- Top Navigation Shell -->
+<header class="flex justify-between items-center w-full px-md h-16 sticky top-0 z-50 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95">menu</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary">Avrae Script Forge</h1>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex gap-lg">
+<span class="text-primary font-bold font-label-sm cursor-pointer hover:bg-surface-container-high transition-colors px-2 py-1 rounded">Editor</span>
+<span class="text-on-surface-variant font-label-sm cursor-pointer hover:bg-surface-container-high transition-colors px-2 py-1 rounded">Library</span>
+<span class="text-on-surface-variant font-label-sm cursor-pointer hover:bg-surface-container-high transition-colors px-2 py-1 rounded">Automation</span>
+</div>
+<div class="flex gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-container-high p-2 rounded-full transition-colors">sync</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-container-high p-2 rounded-full transition-colors">account_circle</span>
+</div>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-64px)]">
+<!-- Side Navigation Shell -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-72 sticky top-16 py-lg bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm mb-base">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-secondary">person_book</span>
+</div>
+<div>
+<h3 class="font-headline-md text-label-md text-on-surface leading-tight">Valerius Thorne</h3>
+<p class="text-label-sm text-on-surface-variant">Level 10 Paladin</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="text-on-surface-variant hover:text-on-surface px-md py-3 flex items-center gap-md cursor-pointer transition-all hover:bg-surface-container group">
+<span class="material-symbols-outlined">download</span>
+<span class="font-label-md">Import</span>
+</div>
+<div class="text-on-surface-variant hover:text-on-surface px-md py-3 flex items-center gap-md cursor-pointer transition-all hover:bg-surface-container group">
+<span class="material-symbols-outlined">swords</span>
+<span class="font-label-md">Attack Builder</span>
+</div>
+<div class="border-l-2 border-primary bg-surface-container-high text-primary font-bold px-md py-3 flex items-center gap-md cursor-pointer">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md">Feats &amp; Logic</span>
+</div>
+<div class="text-on-surface-variant hover:text-on-surface px-md py-3 flex items-center gap-md cursor-pointer transition-all hover:bg-surface-container group">
+<span class="material-symbols-outlined">content_paste_go</span>
+<span class="font-label-md">Export</span>
+</div>
+</nav>
+<div class="px-md mt-auto pt-lg space-y-1">
+<button class="w-full bg-primary-container text-on-primary-container font-label-md py-3 rounded hover:brightness-110 active:scale-95 transition-all mb-lg">
+          Generate Script
+        </button>
+<div class="text-on-surface-variant hover:text-on-surface px-4 py-2 flex items-center gap-md cursor-pointer text-sm transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md">Settings</span>
+</div>
+<div class="text-on-surface-variant hover:text-on-surface px-4 py-2 flex items-center gap-md cursor-pointer text-sm transition-colors">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="font-label-md">Help</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 p-lg md:p-xl max-w-5xl mx-auto">
+<div class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Feat Configuration</h2>
+<p class="text-on-surface-variant font-body-md max-w-2xl">
+          Toggle character feats to inject logic into your Avrae script. Each selection modifies accuracy calculations, damage dice, and situational modifiers.
+        </p>
+</div>
+<!-- Bento Grid for Feats -->
+<div class="grid grid-cols-1 md:grid-cols-6 gap-md">
+<!-- Feature: Sharpshooter (Large Span) -->
+<div class="md:col-span-4 bg-surface-container-low border border-outline-variant p-lg rounded-lg feat-card-glow transition-all flex flex-col relative overflow-hidden">
+<div class="flex justify-between items-start relative z-10">
+<div class="flex items-center gap-md mb-md">
+<span class="material-symbols-outlined text-primary text-3xl">target</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Sharpshooter</h3>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer custom-toggle" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface-variant after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container peer-checked:after:bg-on-primary-container"></div>
+</label>
+</div>
+<p class="text-on-surface-variant font-body-md mb-lg relative z-10">
+            You have mastered ranged weapons and can make shots that others find impossible. Your ranged weapon attacks ignore half cover and three-quarters cover.
+          </p>
+<div class="mt-auto grid grid-cols-2 gap-sm relative z-10">
+<div class="bg-surface-container-high p-sm border border-outline-variant/30 rounded">
+<span class="text-label-sm text-on-surface-variant block uppercase tracking-wider mb-xs">Script Logic</span>
+<p class="text-on-surface font-label-md text-sm">Adds <span class="text-primary">-5 to Hit</span>, <span class="text-primary">+10 to DMG</span> toggle.</p>
+</div>
+<div class="bg-surface-container-high p-sm border border-outline-variant/30 rounded">
+<span class="text-label-sm text-on-surface-variant block uppercase tracking-wider mb-xs">Computation</span>
+<p class="text-on-surface font-label-md text-sm">Automated cover bypass in <code>&amp;adv</code> strings.</p>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+</div>
+<!-- Feature: Lucky (Small Card) -->
+<div class="md:col-span-2 bg-surface-container-low border border-outline-variant p-lg rounded-lg feat-card-glow transition-all flex flex-col">
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-secondary text-2xl">casino</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer custom-toggle" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface-variant after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container peer-checked:after:bg-on-primary-container"></div>
+</label>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Lucky</h3>
+<p class="text-on-surface-variant text-sm font-body-md mb-md">
+            You have inexplicable luck that seems to kick in at just the right moment.
+          </p>
+<div class="mt-auto bg-surface-container-lowest p-xs px-sm rounded border border-outline-variant/20">
+<p class="text-label-sm text-secondary">Reroll logic injects <code>-l</code> arg.</p>
+</div>
+</div>
+<!-- Feature: Elven Accuracy (Small Card) -->
+<div class="md:col-span-3 bg-surface-container-low border border-outline-variant p-lg rounded-lg feat-card-glow transition-all flex flex-col">
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-tertiary text-2xl">visibility</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer custom-toggle" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface-variant after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container peer-checked:after:bg-on-primary-container"></div>
+</label>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Elven Accuracy</h3>
+<p class="text-on-surface-variant text-sm font-body-md mb-md">
+            You have uncanny precision with attacks that rely on precision rather than brute force.
+          </p>
+<div class="bg-tertiary/10 p-sm rounded border border-tertiary/20">
+<p class="text-label-sm text-tertiary">Converts Advantage to "Triple Advantage" (<code>3d20kh1</code>).</p>
+</div>
+</div>
+<!-- Feature: Great Weapon Master (Asymmetric Span) -->
+<div class="md:col-span-3 bg-surface-container-low border border-outline-variant p-lg rounded-lg feat-card-glow transition-all flex flex-col relative overflow-hidden">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-3xl">handyman</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Great Weapon Master</h3>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer custom-toggle" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface-variant after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container peer-checked:after:bg-on-primary-container"></div>
+</label>
+</div>
+<p class="text-on-surface-variant font-body-md text-sm mb-lg">
+            You've learned to put the weight of a weapon to your advantage. On a crit or kill, make one melee attack as a bonus action.
+          </p>
+<div class="mt-auto flex items-center gap-sm">
+<span class="px-2 py-1 bg-surface-container-high rounded text-label-sm text-on-primary font-bold">DEX/STR Mod</span>
+<span class="px-2 py-1 bg-surface-container-high rounded text-label-sm text-secondary font-bold">Heavy Wep Only</span>
+</div>
+</div>
+<!-- Stats Visualization Area -->
+<div class="md:col-span-6 mt-lg grid grid-cols-1 md:grid-cols-4 gap-sm">
+<div class="bg-surface-container-lowest border border-outline-variant/30 p-md flex flex-col items-center justify-center text-center">
+<span class="text-label-sm text-on-surface-variant mb-xs">CRIT CHANCE</span>
+<span class="font-label-md text-headline-md text-primary">19.0%</span>
+<span class="text-label-sm text-tertiary">(Elven Accuracy Active)</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 p-md flex flex-col items-center justify-center text-center">
+<span class="text-label-sm text-on-surface-variant mb-xs">AVG DMG PER ROUND</span>
+<span class="font-label-md text-headline-md text-on-surface">34.5</span>
+<span class="text-label-sm text-on-surface-variant">Vs AC 15</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 p-md flex flex-col items-center justify-center text-center">
+<span class="text-label-sm text-on-surface-variant mb-xs">HIT MODIFIER</span>
+<span class="font-label-md text-headline-md text-on-surface">+4</span>
+<span class="text-label-sm text-primary">(-5 SS Applied)</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 p-md flex flex-col items-center justify-center text-center">
+<span class="text-label-sm text-on-surface-variant mb-xs">SCRIPT WEIGHT</span>
+<span class="font-label-md text-headline-md text-secondary">2.4 KB</span>
+<span class="text-label-sm text-on-surface-variant">Optimized</span>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="mt-xl flex flex-col md:flex-row items-center justify-between gap-lg p-lg border-t border-outline-variant bg-surface-container-lowest/50 rounded-b-lg">
+<div class="flex items-center gap-md">
+<div class="h-12 w-12 rounded bg-primary/10 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary">terminal</span>
+</div>
+<div>
+<h4 class="font-headline-md text-label-md text-on-surface">Configuration Validated</h4>
+<p class="text-label-sm text-on-surface-variant">All logic strings are compatible with Avrae v2.1.0</p>
+</div>
+</div>
+<div class="flex gap-md w-full md:w-auto">
+<button class="flex-1 md:flex-none px-xl py-3 border border-outline text-on-surface font-label-md hover:bg-surface-container transition-all">Preview Logic</button>
+<button class="flex-1 md:flex-none px-xl py-3 bg-primary text-on-primary font-label-md hover:brightness-110 active:scale-95 transition-all">Update Global Script</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-low border-t border-outline-variant flex justify-around py-sm px-md z-50">
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">download</span>
+<span class="text-[10px] font-label-sm mt-xs">Import</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">swords</span>
+<span class="text-[10px] font-label-sm mt-xs">Combat</span>
+</div>
+<div class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="text-[10px] font-label-sm mt-xs">Feats</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-label-sm mt-xs">Setup</span>
+</div>
+</nav>
+<script>
+    // Simple micro-interaction for toggle feedback
+    document.querySelectorAll('.custom-toggle').forEach(toggle => {
+      toggle.addEventListener('change', function() {
+        const card = this.closest('.feat-card-glow');
+        if (this.checked) {
+          card.classList.add('border-primary/50');
+          // Add sound effect logic here if desired for atmospheric immersion
+        } else {
+          card.classList.remove('border-primary/50');
+        }
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Avrae Script Forge - Initial Screen</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+Four:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {error: "#ffb4ab", "on-tertiary-container": "#3e2400", "on-primary-container": "#002c46", "primary-fixed": "#cce5ff", "surface-container-lowest": "#0b0e12", outline: "#89929b", "surface-variant": "#323539", "on-surface": "#e0e2e8", "on-tertiary": "#472a00", "error-container": "#93000a", "on-error": "#690005", "surface-container-low": "#181c20", "surface-container": "#1c2024", "outline-variant": "#3f4850", tertiary: "#ffb961", "on-tertiary-fixed": "#2b1700", "secondary-fixed-dim": "#abcae8", "tertiary-fixed": "#ffddb9", "on-secondary-fixed": "#001d31", secondary: "#abcae8", "tertiary-container": "#c98114", "surface-dim": "#101418", "on-primary-fixed-variant": "#004b73", surface: "#101418", "on-error-container": "#ffdad6", "on-primary-fixed": "#001e31", "primary-fixed-dim": "#91ccff", "on-secondary": "#12334b", "inverse-on-surface": "#2d3135", "on-tertiary-fixed-variant": "#663e00", "secondary-container": "#2d4c65", "inverse-surface": "#e0e2e8", "surface-container-high": "#272a2e", "on-surface-variant": "#bfc7d2", "surface-container-highest": "#323539", "on-background": "#e0e2e8", "inverse-primary": "#006496", "surface-bright": "#36393e", "on-secondary-fixed-variant": "#2b4a62", "on-secondary-container": "#9dbcd9", "on-primary": "#003351", "primary-container": "#3598d9", "secondary-fixed": "#cce5ff", "tertiary-fixed-dim": "#ffb961", primary: "#91ccff", "surface-tint": "#91ccff", background: "#101418"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {md: "16px", "margin-mobile": "16px", xl: "48px", base: "4px", gutter: "16px", xs: "4px", sm: "8px", lg: "24px", "margin-desktop": "32px"}, fontFamily: {"body-lg": ["Inter"], "body-md": ["Inter"], "headline-lg": ["Source Serif 4"], "display-lg": ["Source Serif 4"], "label-md": ["JetBrains Mono"], "headline-lg-mobile": ["Source Serif 4"], "headline-md": ["Source Serif 4"], "label-sm": ["JetBrains Mono"], headline: ["Source Serif Four"], display: ["Source Serif Four"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {"body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "headline-lg": ["32px", {lineHeight: "40px", fontWeight: "600"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", fontWeight: "600"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.08em", fontWeight: "500"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .atmospheric-bg {
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(186, 6, 28, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(186, 6, 28, 0.03) 0%, transparent 50%);
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(26, 28, 30, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface atmospheric-bg min-h-screen flex flex-col selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant flex justify-between items-center w-full px-md h-16 sticky top-0 z-50">
+<div class="flex items-center gap-sm cursor-pointer active:scale-95 transition-all">
+<span class="material-symbols-outlined text-primary dark:text-primary">menu</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary">Avrae Script Forge</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high transition-colors p-sm rounded-lg">sync</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high transition-colors p-sm rounded-lg">account_circle</button>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center px-gutter py-xl">
+<!-- Hero Section & URL Input -->
+<div class="w-full max-w-4xl space-y-xl text-center">
+<div class="space-y-sm">
+<span class="font-label-md text-label-md text-primary uppercase tracking-[0.2em]">Grimoire Entry</span>
+<h2 class="font-display-lg text-display-lg text-on-surface tracking-tighter">Forge your character scripts</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Paste your D&amp;D Beyond character URL to generate optimized Avrae Aliases and complex automation logic.
+                </p>
+</div>
+<!-- Input Group -->
+<div class="relative group max-w-3xl mx-auto">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-transparent rounded-xl blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative flex flex-col md:flex-row gap-base p-sm bg-surface-container-low border border-outline-variant rounded-xl shadow-2xl">
+<div class="flex-grow relative flex items-center">
+<span class="material-symbols-outlined absolute left-md text-on-surface-variant">link</span>
+<input class="w-full bg-surface-container-high border-none focus:ring-1 focus:ring-primary text-on-surface font-body-md pl-xl pr-md py-lg rounded-lg transition-all placeholder:text-on-surface-variant/50" placeholder="https://www.dndbeyond.com/characters/..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-xl py-lg rounded-lg hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                        Fetch Character
+                    </button>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant/60 flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                Character must be set to "Public" in D&amp;D Beyond settings.
+            </p>
+</div>
+<!-- Recent Imports Section -->
+<div class="w-full max-w-5xl mt-xl pt-xl border-t border-outline-variant/30">
+<div class="flex items-center justify-between mb-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">history</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Imports</h3>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:underline transition-all">View Archive</button>
+</div>
+<!-- Character Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="group cursor-pointer bg-surface-container-low border border-outline-variant p-sm rounded-lg hover:bg-surface-container-high transition-all hover:border-primary/50">
+<div class="relative aspect-square overflow-hidden rounded mb-md">
+<img alt="Portrait" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100" data-alt="A detailed digital painting of a weathered human paladin with silver hair and a sharp jawline. He is wearing heavy slate-colored plate armor with intricate crimson engravings. The lighting is dramatic and moody, coming from the side like flickering torchlight in a dark dungeon, creating deep shadows. The overall aesthetic is dark fantasy and authoritative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5ack3Rw8YwWKcMEox29NLcjXRVPNxhxR8axvUdvHVQNYmQ-0A4nlBIQoSFwPyJCD3sL1b67YFURa-wqmaHDAg6zeB_yC7EYcYCZ72ykDO5mEcodx00u0-kZk03lKuDKWN5hawF_N1VlsJr7XzHqrFLH_i2VeZxINJLJlR-2ZIUn4ODZgU3BmkWiQC3-LUKFP5Z26Z278uwsmA92YdTUNUymFfhw79XWQ8s3Wg-YcmX9rSIT678UockcZBu6kbsaxJamQgz2hH-vA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent opacity-60"></div>
+<div class="absolute bottom-sm left-sm right-sm">
+<div class="flex items-center justify-between">
+<span class="bg-primary-container text-on-primary-container text-[10px] font-label-sm px-xs py-[1px] rounded">LVL 10</span>
+<span class="text-tertiary font-label-sm text-[10px]">PALADIN</span>
+</div>
+</div>
+</div>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-xs truncate">Kaelen Sunshield</h4>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Last sync: 2h ago</p>
+</div>
+<!-- Card 2 -->
+<div class="group cursor-pointer bg-surface-container-low border border-outline-variant p-sm rounded-lg hover:bg-surface-container-high transition-all hover:border-primary/50">
+<div class="relative aspect-square overflow-hidden rounded mb-md">
+<img alt="Portrait" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100" data-alt="A portrait of a mysterious elven sorceress with glowing violet eyes and dark braided hair. She wears flowing silk robes in deep obsidian and charcoal tones with subtle metallic embroidery. The background is a soft-focus library of ancient scrolls illuminated by a faint magical aura. The style is clean, modern dark fantasy with high-end digital art finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkaYMVN6M4LprCBGhOny8gvkLAbX1Cf33a89mt0iSH9_lgtXQv9RFEVozvqG96bMmYlvNRqk5jOiWqaYou-t0VR6b7NgRUuYSwjCWwcTpSHxmgKvS5W6AQn7tfZTXhdthLNh80huw6o65JzXldLA80KVHVDHyZOm4mV7L_zM73W2VX1SeJLaIxbw8cZD9IK9DRVmVAMkOhBC02nwdpqwudlkM3HhqxUQcykcS9ZW8TbXpLWUqs2Ufcu-noMMjWqJz_0UjtodnTJrc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent opacity-60"></div>
+<div class="absolute bottom-sm left-sm right-sm">
+<div class="flex items-center justify-between">
+<span class="bg-primary-container text-on-primary-container text-[10px] font-label-sm px-xs py-[1px] rounded">LVL 08</span>
+<span class="text-tertiary font-label-sm text-[10px]">SORCERER</span>
+</div>
+</div>
+</div>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-xs truncate">Lyra Whisperwind</h4>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Last sync: 1d ago</p>
+</div>
+<!-- Card 3 -->
+<div class="group cursor-pointer bg-surface-container-low border border-outline-variant p-sm rounded-lg hover:bg-surface-container-high transition-all hover:border-primary/50">
+<div class="relative aspect-square overflow-hidden rounded mb-md">
+<img alt="Portrait" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100" data-alt="A portrait of a rugged half-orc barbarian with battle-worn facial scars and a thick beard. He wears leather armor and fur mantles in earth tones of brown and deep slate. The lighting is harsh and natural, as if standing under a stormy sky. The visual style is gritty and highly detailed, emphasizing a sense of power and endurance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-Uax2KTmSMsViciKgST-5fR_EVxGreh-PC3DHUDqjsbELad8K8Xf6AoLFll7MPIZCV0ZXAaPkTvDRp01-DXk-Sfd2xrbNazXGoCgfDhnqTmWu_s6_0CdW-UVR2gKKNYP123kuAcaw2bVKLlNBpQ3e0O4j3cF272Q0VXAi1psTAEPHwhZJj3TeDQU-1lk4rpTbw9ooscCLCIgKcY6sy1czQSWG6sOBHDmy86FuZvJaNYHNVVWzWWkyLV3QXBxZoavgbnA9OSTYVxU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent opacity-60"></div>
+<div class="absolute bottom-sm left-sm right-sm">
+<div class="flex items-center justify-between">
+<span class="bg-primary-container text-on-primary-container text-[10px] font-label-sm px-xs py-[1px] rounded">LVL 12</span>
+<span class="text-tertiary font-label-sm text-[10px]">BARBARIAN</span>
+</div>
+</div>
+</div>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-xs truncate">Thokk Ironfoot</h4>
+<p class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Last sync: 3d ago</p>
+</div>
+<!-- Card 4 (Empty State / Import New) -->
+<div class="group cursor-pointer border-2 border-dashed border-outline-variant flex flex-col items-center justify-center p-md rounded-lg hover:border-primary hover:bg-primary/5 transition-all text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[48px] mb-sm">person_add</span>
+<p class="font-label-md text-label-md">Import New</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Stats / Tray -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant py-sm px-md flex items-center justify-between">
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">API Online</span>
+</div>
+<div class="hidden md:flex items-center gap-sm font-label-sm text-label-sm text-on-surface-variant/50">
+<span>V2.4.18</span>
+<span>•</span>
+<span>12.4k Characters Cached</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-xs hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span class="font-label-sm text-label-sm">Docs</span>
+</button>
+<button class="flex items-center gap-xs hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">support</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</button>
+</div>
+</footer>
+<!-- Interactive Layer: Atmospheric Particles (JS) -->
+<canvas class="fixed inset-0 pointer-events-none z-0 opacity-40" id="atmosphere"></canvas>
+<script>
+        // Simple atmospheric particle effect
+        const canvas = document.getElementById('atmosphere');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.2;
+                this.speedY = (Math.random() - 0.5) * 0.2;
+                this.opacity = Math.random() * 0.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(186, 6, 28, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 50; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Input focus interactions
+        const mainInput = document.querySelector('input');
+        mainInput.addEventListener('focus', () => {
+            document.body.style.transition = 'background 0.5s ease';
+            document.body.style.backgroundPosition = 'center';
+        });
+    </script>
+</body></html>

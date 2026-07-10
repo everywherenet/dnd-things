@@ -1,0 +1,64 @@
+{
+  "data": {
+    "id": 75634041,
+    "name": "Test Rogue",
+    "proficiencyBonus": 3,
+    "classes": [
+      {
+        "level": 5,
+        "definition": { "name": "Rogue" },
+        "subclassDefinition": { "name": "Swashbuckler" }
+      },
+      {
+        "level": 2,
+        "definition": { "name": "Fighter" }
+      }
+    ],
+    "inventory": [
+      {
+        "equipped": true,
+        "definition": {
+          "name": "Rapier",
+          "filterType": "Weapon",
+          "type": "Rapier",
+          "damage": { "diceString": "1d8", "damageType": 12 }
+        }
+      },
+      {
+        "equipped": true,
+        "definition": {
+          "name": "Dagger",
+          "filterType": "Weapon",
+          "type": "Dagger",
+          "damage": { "diceString": "1d4", "damageType": 12 }
+        }
+      },
+      {
+        "equipped": false,
+        "definition": {
+          "name": "Longbow",
+          "filterType": "Weapon",
+          "damage": { "diceString": "1d8", "damageType": 12 }
+        }
+      }
+    ],
+    "spells": {
+      "class": [
+        {
+          "spells": [
+            {
+              "definition": {
+                "name": "Fire Bolt",
+                "level": 0,
+                "attackType": 1,
+                "range": { "range": 120 },
+                "damage": { "diceString": "1d10", "damageType": 3 }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "classSpells": []
+  }
+}
